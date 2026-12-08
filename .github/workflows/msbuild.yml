@@ -73,7 +73,7 @@ jobs:
           -A ${{matrix.configuration}} \
           -DCMAKE_C_FLAGS="/O2 /Gy /GL" \
           -DCMAKE_CXX_FLAGS="/O2 /Gy /GL" \
-          -CMAKE_SHARED_LINKER_FLAGS="/OPT:REF /OPT:ICF /LTCG" \
+          -DCMAKE_SHARED_LINKER_FLAGS="/OPT:REF /OPT:ICF /LTCG" \
           -DMI_OPT_ARCH=ON \
           -DMI_OPT_SIMD=ON \
           -DMI_BUILD_OBJECT=OFF \
