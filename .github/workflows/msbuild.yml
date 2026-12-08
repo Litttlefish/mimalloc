@@ -71,15 +71,20 @@ jobs:
         cmake -B build \
           -G "Visual Studio 18 2026" \
           -A ${{matrix.configuration}} \
-          -DCMAKE_C_FLAGS="/O2 /Ob2 /Oi /Oy /Gy /GL /GT /Zc:inline" \
+          -DCMAKE_C_FLAGS="/O2 /Gy /GL" \
+          -DCMAKE_CXX_FLAGS="/O2 /Gy /GL" \
+          -CMAKE_SHARED_LINKER_FLAGS="/OPT:REF /OPT:ICF /LTCG" \
           -DMI_OPT_ARCH=ON \
           -DMI_OPT_SIMD=ON \
           -DMI_BUILD_OBJECT=OFF \
           -DMI_BUILD_TESTS=OFF \
           -DMI_BUILD_STATIC=OFF \
-          -DMI_SKIP_COLLECT_ON_EXIT=ON \
+          -DMI_SKIP_COLLECT_ON_EXIT=1 \
           -DMI_WIN_INIT=RAW_DLLMAIN \
           -DMI_TLS_MODEL=WIN32 \
+          -DMI_OPT_FREE_SMALL=1 \
+          -DMI_DEBUG=0 \
+          -DNDEBUG=1
 
     - name: Build
       working-directory: ${{env.GITHUB_WORKSPACE}}
