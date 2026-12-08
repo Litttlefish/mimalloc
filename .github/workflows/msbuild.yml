@@ -72,7 +72,6 @@ jobs:
           -G "Visual Studio 18 2026" \
           -A ${{matrix.configuration}} \
           -DCMAKE_C_FLAGS:STRING="/O2 /Gy /GL" \
-          -DCMAKE_CXX_FLAGS:STRING="/O2 /Gy /GL" \
           -DCMAKE_SHARED_LINKER_FLAGS:STRING="/OPT:REF /OPT:ICF /LTCG" \
           -DMI_OPT_ARCH=ON \
           -DMI_OPT_SIMD=ON \
