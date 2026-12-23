@@ -71,8 +71,8 @@ jobs:
         cmake -B build \
           -G "Visual Studio 18 2026" \
           -A ${{matrix.configuration}} \
-          -DCMAKE_C_FLAGS="/O2 /Ob3 /Gy /Gw /GL /Zc:inline /std:clatest /Zc:__STDC__" \
-          -DCMAKE_CXX_FLAGS="/O2 /Ob3 /Gy /Gw /GL /Zc:__cplusplus /std:c++23 /EHs-c-" \
+          -DCMAKE_C_FLAGS="/O2 /Ob3 /Gy /Gw /GL /Zc:inline /std:clatest /Zc:__STDC__ /arch:AVX2" \
+          -DCMAKE_CXX_FLAGS="/O2 /Ob3 /Gy /Gw /GL /Zc:__cplusplus /std:c++23 /EHs-c- /arch:AVX2" \
           -DCMAKE_SHARED_LINKER_FLAGS="/OPT:REF /OPT:ICF /LTCG" \
           -DMI_OPT_ARCH=ON \
           -DMI_OPT_SIMD=ON \
